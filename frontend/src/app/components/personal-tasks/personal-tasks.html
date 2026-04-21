@@ -1,0 +1,8 @@
+<div [class]="isActiveUser() ? 'activeUser' : 'inactiveUser'">
+    <h2>{{ isActiveUser() ? "Your Tasks" : `${username()}'s Tasks` }}</h2>
+    <div cdkDropList id="personalTasks" (cdkDropListDropped)="drop($event)">
+        @for (task of userTasks(); track $index) {
+            <app-task cdkDrag [task]="task"></app-task>
+        }
+    </div>
+</div>

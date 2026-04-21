@@ -1,0 +1,9 @@
+div {
+    &.activeUser {
+        background-color: lightgreen;
+    }
+
+    &.inactiveUser {
+        background-color: lightcoral;
+    }
+}

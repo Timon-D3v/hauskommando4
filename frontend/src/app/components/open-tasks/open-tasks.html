@@ -1,0 +1,13 @@
+<div>
+    <h2>Open Tasks</h2>
+    <div
+        cdkDropList
+        id="openTasks"
+        [cdkDropListConnectedTo]="['personalTasks']"
+        (cdkDropListDropped)="drop($event)"
+    >
+        @for (task of openTasks(); track $index) {
+            <app-task cdkDrag [task]="task"></app-task>
+        }
+    </div>
+</div>

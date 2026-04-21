@@ -1,0 +1,22 @@
+<app-open-tasks
+    [openTasks]="openTasks()"
+    (move)="moveOpenTasks($event)"
+></app-open-tasks>
+
+@for (user of users(); track $index) {
+    @if (user === activeUser()) {
+        <app-personal-tasks
+            [username]="user"
+            [userTasks]="activeUserTasks()"
+            [isActiveUser]="true"
+            (move)="moveUserTasks($event)"
+            (dropToUser)="dropToUser($event)"
+        ></app-personal-tasks>
+    } @else {
+        <app-personal-tasks
+            [username]="user"
+            [userTasks]="userTasks[user]"
+            (move)="moveUserTasks($event)"
+        ></app-personal-tasks>
+    }
+}
